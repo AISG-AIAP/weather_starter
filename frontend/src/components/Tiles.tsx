@@ -94,7 +94,8 @@ export function AirQualityTile({ weather }: WeatherProps) {
         gradientClass="bg-gradient-to-r from-emerald-400 via-yellow-300 via-orange-400 to-red-500"
       />
       <p className="mt-3 text-xs leading-snug text-white/70">
-        PM2.5 {pm25} ug/m3 · {weather?.air_quality_region ?? 'nearest'} region
+        24-hr PSI · PM2.5 {pm25} µg/m³ (1-hr) · {weather?.air_quality_region ?? 'nearest'}{' '}
+        region
       </p>
     </TileShell>
   );
@@ -208,7 +209,7 @@ export function PrecipitationTile({ weather }: WeatherProps) {
       <div className="text-4xl font-light leading-none tabular-nums text-white/95">
         {formatNumber(weather?.rainfall_mm, 1)} mm
       </div>
-      <div className="mt-1 text-sm text-white/85">Latest reading</div>
+      <div className="mt-1 text-sm text-white/85">Last 5 minutes</div>
       <p className="mt-3 text-xs leading-snug text-white/70">Nearest realtime rainfall station.</p>
     </TileShell>
   );
