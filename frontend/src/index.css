@@ -41,3 +41,139 @@ input:focus-visible {
 ::-webkit-scrollbar-track {
   background: transparent;
 }
+
+/* ---- Map (Leaflet) ---- */
+
+.leaflet-container {
+  /* Close to OneMap Night's base colour, so there is no white flash while tiles load. */
+  background: #13222c;
+  font-family: inherit;
+}
+
+.leaflet-container .leaflet-control-attribution {
+  background: rgba(0, 0, 0, 0.45);
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 9px;
+  line-height: 1.4;
+  padding: 1px 6px;
+  border-top-left-radius: 6px;
+}
+
+.leaflet-container .leaflet-control-attribution .onemap-logo {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 3px;
+  vertical-align: -2px;
+}
+
+.leaflet-container .leaflet-control-attribution a {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.leaflet-bar a,
+.leaflet-bar a:hover {
+  background: rgba(0, 0, 0, 0.55);
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom-color: rgba(255, 255, 255, 0.12);
+}
+
+.leaflet-bar {
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border-radius: 10px !important;
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+}
+
+/* Weather pins: a zero-size box sits on the coordinate; the label floats above the dot. */
+.weather-pin {
+  position: relative;
+}
+
+.weather-pin__dot {
+  position: absolute;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #fff;
+  border: 2px solid rgba(14, 17, 22, 0.85);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.weather-pin__label {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  padding: 3px 8px 3px 6px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(30, 38, 50, 0.72);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.weather-pin__glyph {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.weather-pin__glyph svg {
+  width: 100%;
+  height: 100%;
+}
+
+.weather-pin--fair .weather-pin__glyph {
+  color: #fcd34d;
+}
+
+.weather-pin__name {
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.weather-pin--fullscreen .weather-pin__label {
+  font-size: 13px;
+  padding: 4px 10px 4px 8px;
+}
+
+.weather-pin--selected .weather-pin__label {
+  background: rgba(255, 255, 255, 0.92);
+  color: #0e1116;
+  border-color: rgba(255, 255, 255, 0.95);
+}
+
+.weather-pin--selected .weather-pin__name,
+.weather-pin--selected .weather-pin__glyph {
+  color: rgba(14, 17, 22, 0.7);
+}
+
+.weather-pin--selected.weather-pin--fair .weather-pin__glyph {
+  color: #d97706;
+}
+
+.weather-pin--selected .weather-pin__dot {
+  width: 14px;
+  height: 14px;
+  left: -7px;
+  top: -7px;
+  background: #fcd34d;
+  box-shadow: 0 0 0 4px rgba(252, 211, 77, 0.3);
+}
+
+.weather-pin--selected .weather-pin__label {
+  bottom: 12px;
+}
