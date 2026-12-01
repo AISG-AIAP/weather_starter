@@ -14,7 +14,7 @@ function shortenLabel(label: string): string {
 export function HourlyStrip({ periods = [] }: HourlyStripProps) {
   if (periods.length === 0) {
     return (
-      <section className="rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-xl">
+      <section className="theme-card rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-xl">
         <p className="border-b border-white/10 px-4 py-2 text-[12px] text-white/85">
           Forecast unavailable from this data source.
         </p>
@@ -32,7 +32,7 @@ export function HourlyStrip({ periods = [] }: HourlyStripProps) {
   }));
 
   return (
-    <section className="rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-xl">
+    <section className="theme-card rounded-2xl border border-white/15 bg-white/[0.08] backdrop-blur-xl">
       <p className="border-b border-white/10 px-4 py-2 text-[12px] text-white/85">
         24-hour regional forecast.
       </p>

@@ -4,6 +4,16 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Weather</title>
+    <script>
+      // Apply the saved theme before first paint (same key as src/theme/themes.ts).
+      // Unknown ids fall back to the :root defaults in index.css; React then corrects them.
+      try {
+        var savedTheme = localStorage.getItem('weather-starter:theme');
+        if (savedTheme && /^[a-z0-9-]+$/.test(savedTheme)) {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (e) {}
+    </script>
     <script type="module">
       if (import.meta.env.DEV) {
         import('react-grab');

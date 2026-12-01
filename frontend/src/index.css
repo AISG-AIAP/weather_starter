@@ -2,6 +2,121 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * ---- Themes ----
+ * Each theme is a block of CSS variables selected by <html data-theme="…">.
+ * Components keep their Tailwind classes: `white` and `black` in tailwind.config.js
+ * resolve to --color-ink and --color-shade, so `text-white/70` means "ink at 70%".
+ * Theme metadata (label, swatch, basemap) lives in src/theme/themes.ts.
+ *
+ * "apple" is the original design. :root carries the same values so the page
+ * renders correctly even before the theme attribute is set.
+ */
+:root,
+[data-theme='apple'] {
+  color-scheme: dark;
+
+  /* Space-separated RGB channels so Tailwind can apply opacity (`/70`). */
+  --color-ink: 255 255 255;
+  --color-shade: 0 0 0;
+
+  --font-sans:
+    ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+    'Noto Color Emoji';
+
+  --app-background:
+    radial-gradient(120% 80% at 70% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 55%),
+    radial-gradient(90% 70% at 10% 100%, rgba(80, 110, 150, 0.55) 0%, transparent 60%),
+    linear-gradient(170deg, #6f8aa8 0%, #5a7591 35%, #4a627c 65%, #3c5066 100%);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.18);
+
+  /* Map: matches OneMap Night's base colour so there is no flash while tiles load. */
+  --map-background: #13222c;
+  --map-control-bg: rgba(0, 0, 0, 0.55);
+  --map-control-text: rgba(255, 255, 255, 0.85);
+  --map-control-border: rgba(255, 255, 255, 0.15);
+  --map-control-divider: rgba(255, 255, 255, 0.12);
+  --map-attribution-bg: rgba(0, 0, 0, 0.45);
+  --map-attribution-text: rgba(255, 255, 255, 0.55);
+  --map-attribution-link: rgba(255, 255, 255, 0.75);
+
+  /* Map pins */
+  --pin-bg: rgba(30, 38, 50, 0.72);
+  --pin-border: rgba(255, 255, 255, 0.18);
+  --pin-text: rgba(255, 255, 255, 0.95);
+  --pin-muted: rgba(255, 255, 255, 0.75);
+  --pin-glyph: rgba(255, 255, 255, 0.8);
+  --pin-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --pin-dot: #fff;
+  --pin-dot-border: rgba(14, 17, 22, 0.85);
+  --pin-dot-halo: rgba(255, 255, 255, 0.18);
+  --pin-fair: #fcd34d;
+  --pin-selected-bg: rgba(255, 255, 255, 0.92);
+  --pin-selected-border: rgba(255, 255, 255, 0.95);
+  --pin-selected-text: #0e1116;
+  --pin-selected-muted: rgba(14, 17, 22, 0.7);
+  --pin-selected-fair: #d97706;
+  --pin-selected-dot: #fcd34d;
+  --pin-selected-halo: rgba(252, 211, 77, 0.3);
+}
+
+/* Monsoon Night: ink navy to teal, cyan accent, coral warnings, near-opaque panels. */
+[data-theme='monsoon'] {
+  color-scheme: dark;
+
+  --color-ink: 228 241 246;
+  --color-shade: 2 8 14;
+
+  --font-sans:
+    Inter, ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+    'Segoe UI Symbol', 'Noto Color Emoji';
+  --font-numeric: tabular-nums;
+
+  --app-background:
+    radial-gradient(80% 60% at 85% 0%, rgba(94, 225, 240, 0.12) 0%, transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(15, 58, 70, 0.9) 0%, transparent 65%),
+    linear-gradient(165deg, #0b1622 0%, #0c1f2c 45%, #0e2f3b 75%, #0f3a46 100%);
+  --scrollbar-thumb: rgba(94, 225, 240, 0.22);
+
+  --accent: #5ee1f0;
+  --accent-soft: rgba(94, 225, 240, 0.35);
+  --warning: #ff8a80;
+
+  --card-bg: rgba(12, 28, 40, 0.88);
+  --card-bg-hover: rgba(16, 38, 52, 0.92);
+  --card-border: rgba(94, 225, 240, 0.12);
+  --card-glow: inset 0 1px 0 rgba(255, 255, 255, 0.04), inset 0 0 32px rgba(94, 225, 240, 0.05);
+  --card-selected-bg: rgba(16, 46, 60, 0.95);
+  --sidebar-bg: rgba(5, 12, 20, 0.6);
+
+  --map-background: #13222c;
+  --map-control-bg: rgba(6, 18, 28, 0.85);
+  --map-control-text: rgba(228, 241, 246, 0.9);
+  --map-control-border: rgba(94, 225, 240, 0.25);
+  --map-control-divider: rgba(94, 225, 240, 0.15);
+  --map-attribution-bg: rgba(6, 18, 28, 0.75);
+  --map-attribution-text: rgba(228, 241, 246, 0.6);
+  --map-attribution-link: #5ee1f0;
+
+  --pin-bg: rgba(9, 24, 34, 0.88);
+  --pin-border: rgba(94, 225, 240, 0.28);
+  --pin-text: rgba(228, 241, 246, 0.96);
+  --pin-muted: rgba(228, 241, 246, 0.7);
+  --pin-glyph: rgba(94, 225, 240, 0.85);
+  --pin-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+  --pin-dot: #e4f1f6;
+  --pin-dot-border: rgba(6, 18, 28, 0.9);
+  --pin-dot-halo: rgba(94, 225, 240, 0.25);
+  --pin-fair: #fcd34d;
+  --pin-selected-bg: #5ee1f0;
+  --pin-selected-border: #a5f0f8;
+  --pin-selected-text: #04202a;
+  --pin-selected-muted: rgba(4, 32, 42, 0.7);
+  --pin-selected-fair: #8a5a00;
+  --pin-selected-dot: #5ee1f0;
+  --pin-selected-halo: rgba(94, 225, 240, 0.35);
+}
+
 html,
 body,
 #root {
@@ -10,10 +125,8 @@ body,
 
 body {
   @apply text-white antialiased;
-  background:
-    radial-gradient(120% 80% at 70% 0%, rgba(255, 255, 255, 0.18) 0%, transparent 55%),
-    radial-gradient(90% 70% at 10% 100%, rgba(80, 110, 150, 0.55) 0%, transparent 60%),
-    linear-gradient(170deg, #6f8aa8 0%, #5a7591 35%, #4a627c 65%, #3c5066 100%);
+  font-variant-numeric: var(--font-numeric, normal);
+  background: var(--app-background);
   background-attachment: fixed;
   background-repeat: no-repeat;
 }
@@ -34,7 +147,7 @@ input:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.18);
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 
@@ -45,14 +158,13 @@ input:focus-visible {
 /* ---- Map (Leaflet) ---- */
 
 .leaflet-container {
-  /* Close to OneMap Night's base colour, so there is no white flash while tiles load. */
-  background: #13222c;
+  background: var(--map-background);
   font-family: inherit;
 }
 
 .leaflet-container .leaflet-control-attribution {
-  background: rgba(0, 0, 0, 0.45);
-  color: rgba(255, 255, 255, 0.55);
+  background: var(--map-attribution-bg);
+  color: var(--map-attribution-text);
   font-size: 9px;
   line-height: 1.4;
   padding: 1px 6px;
@@ -68,18 +180,18 @@ input:focus-visible {
 }
 
 .leaflet-container .leaflet-control-attribution a {
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--map-attribution-link);
 }
 
 .leaflet-bar a,
 .leaflet-bar a:hover {
-  background: rgba(0, 0, 0, 0.55);
-  color: rgba(255, 255, 255, 0.85);
-  border-bottom-color: rgba(255, 255, 255, 0.12);
+  background: var(--map-control-bg);
+  color: var(--map-control-text);
+  border-bottom-color: var(--map-control-divider);
 }
 
 .leaflet-bar {
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid var(--map-control-border) !important;
   border-radius: 10px !important;
   overflow: hidden;
   backdrop-filter: blur(12px);
@@ -97,9 +209,9 @@ input:focus-visible {
   width: 10px;
   height: 10px;
   border-radius: 9999px;
-  background: #fff;
-  border: 2px solid rgba(14, 17, 22, 0.85);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.18);
+  background: var(--pin-dot);
+  border: 2px solid var(--pin-dot-border);
+  box-shadow: 0 0 0 3px var(--pin-dot-halo);
 }
 
 .weather-pin__label {
@@ -113,11 +225,11 @@ input:focus-visible {
   white-space: nowrap;
   padding: 3px 8px 3px 6px;
   border-radius: 9999px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(30, 38, 50, 0.72);
+  border: 1px solid var(--pin-border);
+  background: var(--pin-bg);
   backdrop-filter: blur(10px);
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
-  color: rgba(255, 255, 255, 0.95);
+  box-shadow: var(--pin-shadow);
+  color: var(--pin-text);
   font-size: 12px;
   font-weight: 600;
   line-height: 1.2;
@@ -128,7 +240,7 @@ input:focus-visible {
   display: inline-flex;
   width: 14px;
   height: 14px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--pin-glyph);
 }
 
 .weather-pin__glyph svg {
@@ -137,12 +249,12 @@ input:focus-visible {
 }
 
 .weather-pin--fair .weather-pin__glyph {
-  color: #fcd34d;
+  color: var(--pin-fair);
 }
 
 .weather-pin__name {
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.75);
+  color: var(--pin-muted);
 }
 
 .weather-pin--fullscreen .weather-pin__label {
@@ -151,18 +263,18 @@ input:focus-visible {
 }
 
 .weather-pin--selected .weather-pin__label {
-  background: rgba(255, 255, 255, 0.92);
-  color: #0e1116;
-  border-color: rgba(255, 255, 255, 0.95);
+  background: var(--pin-selected-bg);
+  color: var(--pin-selected-text);
+  border-color: var(--pin-selected-border);
 }
 
 .weather-pin--selected .weather-pin__name,
 .weather-pin--selected .weather-pin__glyph {
-  color: rgba(14, 17, 22, 0.7);
+  color: var(--pin-selected-muted);
 }
 
 .weather-pin--selected.weather-pin--fair .weather-pin__glyph {
-  color: #d97706;
+  color: var(--pin-selected-fair);
 }
 
 .weather-pin--selected .weather-pin__dot {
@@ -170,10 +282,52 @@ input:focus-visible {
   height: 14px;
   left: -7px;
   top: -7px;
-  background: #fcd34d;
-  box-shadow: 0 0 0 4px rgba(252, 211, 77, 0.3);
+  background: var(--pin-selected-dot);
+  box-shadow: 0 0 0 4px var(--pin-selected-halo);
 }
 
 .weather-pin--selected .weather-pin__label {
   bottom: 12px;
+}
+
+/* ---- Theme hooks: Monsoon Night ----
+ * theme-card / theme-card--selected / theme-alert / theme-sidebar are plain markers on
+ * components; only themes that need different surfaces style them. Two-part selectors
+ * outrank the single Tailwind utility classes on the same elements.
+ */
+[data-theme='monsoon'] .theme-card {
+  background-color: var(--card-bg);
+  border-color: var(--card-border);
+  box-shadow: var(--card-glow);
+  backdrop-filter: none;
+}
+
+[data-theme='monsoon'] .theme-card:not(.theme-card--selected):hover {
+  background-color: var(--card-bg-hover);
+}
+
+[data-theme='monsoon'] .theme-card--selected {
+  background-color: var(--card-selected-bg);
+  border-color: var(--accent-soft);
+  /* Cyan top edge drawn with an inset shadow so the border width (and layout) is unchanged. */
+  box-shadow:
+    inset 0 2px 0 var(--accent),
+    inset 0 0 36px rgba(94, 225, 240, 0.08),
+    0 10px 28px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme='monsoon'] .theme-sidebar {
+  background-color: var(--sidebar-bg);
+  border-color: var(--card-border);
+}
+
+[data-theme='monsoon'] .theme-alert {
+  border-color: rgba(255, 138, 128, 0.45);
+  background-color: rgba(255, 107, 94, 0.14);
+  color: #ffd6d1;
+}
+
+[data-theme='monsoon'] button:focus-visible,
+[data-theme='monsoon'] input:focus-visible {
+  --tw-ring-color: rgba(94, 225, 240, 0.6);
 }
