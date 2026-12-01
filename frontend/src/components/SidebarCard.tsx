@@ -81,7 +81,7 @@ export function SidebarCard({ location, isHome }: SidebarCardProps) {
           </div>
         </div>
         <div className="flex shrink-0 flex-col items-end">
-          <div className="text-3xl font-light leading-none tabular-nums text-white/90">
+          <div className="theme-reading text-3xl font-light leading-none tabular-nums text-white/90">
             {temperature}
           </div>
           <div

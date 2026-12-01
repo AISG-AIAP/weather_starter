@@ -117,6 +117,161 @@
   --pin-selected-halo: rgba(94, 225, 240, 0.35);
 }
 
+/* Reactive Sky: <SkyBackdrop> cross-fades five gradients; <html data-sky> swaps accents and tints.
+ * Before React sets data-sky (first paint), the fair-day values below apply. */
+[data-theme='sky'] {
+  color-scheme: dark;
+
+  --color-ink: 255 255 255;
+  --color-shade: 0 0 0;
+
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Display', Inter, ui-sans-serif, system-ui,
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+
+  --sky-fair:
+    radial-gradient(70% 55% at 80% 0%, rgba(255, 236, 170, 0.45) 0%, transparent 60%),
+    linear-gradient(180deg, #2a6fbd 0%, #3b82cc 50%, #5592d0 100%);
+  --sky-cloudy:
+    radial-gradient(90% 60% at 50% 0%, rgba(255, 255, 255, 0.16) 0%, transparent 65%),
+    linear-gradient(180deg, #4d5764 0%, #5f6a77 50%, #727d89 100%);
+  --sky-showers:
+    radial-gradient(90% 60% at 20% 0%, rgba(170, 205, 235, 0.18) 0%, transparent 60%),
+    linear-gradient(180deg, #2c3a4a 0%, #3e5266 50%, #566d82 100%);
+  --sky-thundery:
+    radial-gradient(60% 45% at 75% 10%, rgba(196, 167, 255, 0.28) 0%, transparent 60%),
+    linear-gradient(180deg, #170f2b 0%, #2c1d52 50%, #47307a 100%);
+  --sky-night:
+    radial-gradient(60% 45% at 85% 5%, rgba(165, 180, 252, 0.2) 0%, transparent 60%),
+    linear-gradient(180deg, #070b22 0%, #121a46 50%, #2b2f78 100%);
+
+  --app-background: var(--sky-fair);
+  --scrollbar-thumb: rgba(255, 255, 255, 0.22);
+
+  --accent: #ffd36b;
+  --card-tint: rgba(255, 255, 255, 0.14);
+  --card-tint-selected: rgba(255, 255, 255, 0.26);
+  --card-border: rgba(255, 255, 255, 0.22);
+
+  --map-background: #e8eef2;
+  --map-control-bg: rgba(0, 0, 0, 0.5);
+  --map-control-text: rgba(255, 255, 255, 0.9);
+  --map-control-border: rgba(255, 255, 255, 0.18);
+  --map-control-divider: rgba(255, 255, 255, 0.12);
+  --map-attribution-bg: rgba(0, 0, 0, 0.45);
+  --map-attribution-text: rgba(255, 255, 255, 0.6);
+  --map-attribution-link: rgba(255, 255, 255, 0.85);
+
+  --pin-bg: rgba(20, 28, 40, 0.75);
+  --pin-border: rgba(255, 255, 255, 0.2);
+  --pin-text: rgba(255, 255, 255, 0.96);
+  --pin-muted: rgba(255, 255, 255, 0.75);
+  --pin-glyph: rgba(255, 255, 255, 0.85);
+  --pin-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --pin-dot: #fff;
+  --pin-dot-border: rgba(14, 17, 22, 0.85);
+  --pin-dot-halo: rgba(255, 255, 255, 0.2);
+  --pin-fair: #fcd34d;
+  --pin-selected-bg: rgba(255, 255, 255, 0.94);
+  --pin-selected-border: #fff;
+  --pin-selected-text: #0e1116;
+  --pin-selected-muted: rgba(14, 17, 22, 0.7);
+  --pin-selected-fair: #d97706;
+  --pin-selected-dot: var(--accent);
+  --pin-selected-halo: rgba(255, 255, 255, 0.35);
+}
+
+[data-theme='sky'][data-sky='cloudy'] {
+  --app-background: var(--sky-cloudy);
+  --accent: #e2e8f0;
+  --card-tint: rgba(255, 255, 255, 0.12);
+  --card-tint-selected: rgba(255, 255, 255, 0.22);
+}
+
+[data-theme='sky'][data-sky='showers'] {
+  --app-background: var(--sky-showers);
+  --accent: #8ecdf5;
+  --card-tint: rgba(150, 190, 225, 0.12);
+  --card-tint-selected: rgba(150, 190, 225, 0.24);
+  --card-border: rgba(170, 210, 240, 0.2);
+}
+
+[data-theme='sky'][data-sky='thundery'] {
+  --app-background: var(--sky-thundery);
+  --accent: #c4a7ff;
+  --card-tint: rgba(150, 110, 230, 0.14);
+  --card-tint-selected: rgba(170, 130, 255, 0.26);
+  --card-border: rgba(196, 167, 255, 0.24);
+}
+
+[data-theme='sky'][data-sky='night'] {
+  --app-background: var(--sky-night);
+  --accent: #a5b4fc;
+  --card-tint: rgba(120, 135, 240, 0.12);
+  --card-tint-selected: rgba(140, 155, 255, 0.24);
+  --card-border: rgba(165, 180, 252, 0.2);
+  --map-background: #13222c;
+}
+
+/* Mission Control: near-black console, green live values, amber warnings, red alerts.
+ * Monospaced type from local fonts only (nothing is downloaded). */
+[data-theme='mission'] {
+  color-scheme: dark;
+
+  --color-ink: 214 224 219;
+  --color-shade: 0 0 0;
+
+  --font-sans:
+    'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas,
+    'Liberation Mono', monospace;
+  --font-numeric: tabular-nums;
+
+  --app-background:
+    repeating-linear-gradient(0deg, rgba(57, 255, 136, 0.025) 0 1px, transparent 1px 32px),
+    repeating-linear-gradient(90deg, rgba(57, 255, 136, 0.025) 0 1px, transparent 1px 32px),
+    #07090b;
+  --scrollbar-thumb: rgba(57, 255, 136, 0.25);
+
+  --live: #39ff88;
+  --live-soft: rgba(57, 255, 136, 0.45);
+  --warning: #ffb020;
+  --alert: #ff4d4f;
+
+  --card-bg: #0c1013;
+  --card-bg-hover: #11171b;
+  --card-selected-bg: #0f1a15;
+  --hairline: rgba(214, 224, 219, 0.14);
+  --sidebar-bg: #090c0e;
+
+  --map-background: #13222c;
+  --map-grid: rgba(57, 255, 136, 0.12);
+  --map-control-bg: #0c1013;
+  --map-control-text: rgba(214, 224, 219, 0.9);
+  --map-control-border: rgba(214, 224, 219, 0.2);
+  --map-control-divider: rgba(214, 224, 219, 0.14);
+  --map-attribution-bg: rgba(7, 9, 11, 0.85);
+  --map-attribution-text: rgba(214, 224, 219, 0.6);
+  --map-attribution-link: #39ff88;
+
+  --pin-bg: rgba(7, 9, 11, 0.92);
+  --pin-border: rgba(57, 255, 136, 0.35);
+  --pin-text: #39ff88;
+  --pin-muted: rgba(214, 224, 219, 0.7);
+  --pin-glyph: rgba(214, 224, 219, 0.8);
+  --pin-shadow: none;
+  --pin-dot: #39ff88;
+  --pin-dot-border: #07090b;
+  --pin-dot-halo: rgba(57, 255, 136, 0.2);
+  --pin-fair: #ffb020;
+  --pin-selected-bg: #39ff88;
+  --pin-selected-border: #39ff88;
+  --pin-selected-text: #04140a;
+  --pin-selected-muted: rgba(4, 20, 10, 0.72);
+  --pin-selected-fair: #7a4a00;
+  --pin-selected-dot: #39ff88;
+  --pin-selected-halo: rgba(57, 255, 136, 0.35);
+}
+
 html,
 body,
 #root {
@@ -330,4 +485,187 @@ input:focus-visible {
 [data-theme='monsoon'] button:focus-visible,
 [data-theme='monsoon'] input:focus-visible {
   --tw-ring-color: rgba(94, 225, 240, 0.6);
+}
+
+/* ---- Theme hooks: Reactive Sky ---- */
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 500ms ease;
+}
+
+.sky-layer--fair {
+  background: var(--sky-fair);
+}
+.sky-layer--cloudy {
+  background: var(--sky-cloudy);
+}
+.sky-layer--showers {
+  background: var(--sky-showers);
+}
+.sky-layer--thundery {
+  background: var(--sky-thundery);
+}
+.sky-layer--night {
+  background: var(--sky-night);
+}
+
+/* Glass whose tint follows the sky; colours ease over the same 500ms as the backdrop. */
+[data-theme='sky'] .theme-card {
+  background-color: var(--card-tint);
+  border-color: var(--card-border);
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: 500ms;
+}
+
+[data-theme='sky'] .theme-card:not(.theme-card--selected):hover {
+  background-color: var(--card-tint-selected);
+}
+
+[data-theme='sky'] .theme-card--selected {
+  background-color: var(--card-tint-selected);
+  box-shadow:
+    inset 0 0 0 1px var(--accent),
+    0 10px 28px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme='sky'] .theme-sidebar {
+  background-color: rgba(0, 0, 0, 0.16);
+}
+
+[data-theme='sky'] .theme-hero-temp {
+  font-size: 8.5rem;
+  font-weight: 100;
+  letter-spacing: -0.04em;
+}
+
+[data-theme='sky'] button:focus-visible,
+[data-theme='sky'] input:focus-visible {
+  --tw-ring-color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-layer,
+  [data-theme='sky'] .theme-card {
+    transition: none;
+  }
+}
+
+/* ---- Theme hooks: Mission Control ----
+ * Console look without touching layout: square corners, 1px hairlines, no blur,
+ * green live readings and a corner timestamp chip on tiles (data-stamp). */
+[data-theme='mission'] :is(.rounded-md, .rounded-lg, .rounded-xl, .rounded-2xl, button.rounded-full) {
+  border-radius: 0;
+}
+
+[data-theme='mission'] :is(.backdrop-blur-md, .backdrop-blur-xl, .backdrop-blur-2xl),
+[data-theme='mission'] .leaflet-bar,
+[data-theme='mission'] .weather-pin__label {
+  backdrop-filter: none;
+}
+
+[data-theme='mission'] .leaflet-bar {
+  border-radius: 0 !important;
+}
+
+[data-theme='mission'] .theme-card {
+  background-color: var(--card-bg);
+  border-color: var(--hairline);
+  box-shadow: none;
+}
+
+[data-theme='mission'] .theme-card:not(.theme-card--selected):hover {
+  background-color: var(--card-bg-hover);
+}
+
+[data-theme='mission'] .theme-card--selected {
+  background-color: var(--card-selected-bg);
+  border-color: var(--live-soft);
+  box-shadow: inset 2px 0 0 var(--live);
+}
+
+/* Denser tiles: tighter padding and gaps. */
+[data-theme='mission'] section.theme-card.p-4 {
+  padding: 0.75rem;
+  gap: 0.5rem;
+}
+
+[data-theme='mission'] .theme-card[data-stamp] {
+  position: relative;
+}
+
+[data-theme='mission'] .theme-card[data-stamp]::after {
+  content: 'T ' attr(data-stamp);
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  padding: 1px 6px;
+  border: 1px solid var(--hairline);
+  background: #07090b;
+  color: rgba(214, 224, 219, 0.55);
+  font-size: 10px;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+[data-theme='mission'] .theme-sidebar {
+  background-color: var(--sidebar-bg);
+  border-color: var(--hairline);
+}
+
+[data-theme='mission'] .theme-reading {
+  color: var(--live);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+[data-theme='mission'] .theme-hero-title {
+  font-size: 1.75rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+[data-theme='mission'] .theme-hero-temp {
+  font-size: 5.5rem;
+  font-weight: 300;
+  letter-spacing: -0.06em;
+  color: var(--live);
+  text-shadow: 0 0 24px rgba(57, 255, 136, 0.25);
+}
+
+[data-theme='mission'] .theme-alert {
+  border-color: rgba(255, 77, 79, 0.6);
+  background-color: rgba(255, 77, 79, 0.12);
+  color: #ffb3b4;
+}
+
+[data-theme='mission'] button:focus-visible,
+[data-theme='mission'] input:focus-visible {
+  --tw-ring-color: var(--live);
+}
+
+/* Map: square pins and a faint grid drawn over the tiles but under the pins.
+ * The tile pane has no size, so the grid layer is oversized and clipped by the map. */
+[data-theme='mission'] .weather-pin__label,
+[data-theme='mission'] .weather-pin__dot {
+  border-radius: 0;
+}
+
+[data-theme='mission'] .leaflet-tile-pane::after {
+  content: '';
+  position: absolute;
+  left: -3000px;
+  top: -3000px;
+  width: 6000px;
+  height: 6000px;
+  /* Above the tile layer (Leaflet sets z-index: 1 on it); still inside the tile pane, under pins. */
+  z-index: 10;
+  pointer-events: none;
+  /* Tiled 1px lines; thin stops in a large repeating-linear-gradient get blurred away. */
+  background-image:
+    linear-gradient(to bottom, var(--map-grid) 1px, transparent 1px),
+    linear-gradient(to right, var(--map-grid) 1px, transparent 1px);
+  background-size: 48px 48px;
 }
