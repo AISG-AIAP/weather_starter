@@ -74,4 +74,36 @@ describe('locations API', () => {
     expect(listResponse.body.locations).toHaveLength(1);
     expect(listResponse.body.locations[0].weather.condition).toBe('Cloudy');
   });
+
+  it('deletes a location and only that location', async () => {
+    const created = await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.3, longitude: 103.8 })
+      .expect(201);
+    const before = await request(app).get('/api/locations').expect(200);
+
+    await request(app).delete(`/api/locations/${created.body.id}`).expect(204);
+
+    const after = await request(app).get('/api/locations').expect(200);
+    expect(after.body.locations).toHaveLength(before.body.locations.length - 1);
+    expect(after.body.locations.map((l: { id: number }) => l.id)).not.toContain(created.body.id);
+    await request(app).get(`/api/locations/${created.body.id}`).expect(404);
+  });
+
+  it('returns 404 when deleting a missing or invalid location', async () => {
+    await request(app).delete('/api/locations/9999').expect(404);
+    await request(app).delete('/api/locations/abc').expect(404);
+  });
+
+  it('allows re-adding coordinates after the location is deleted', async () => {
+    const created = await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.4, longitude: 103.9 })
+      .expect(201);
+    await request(app).delete(`/api/locations/${created.body.id}`).expect(204);
+    await request(app)
+      .post('/api/locations')
+      .send({ latitude: 1.4, longitude: 103.9 })
+      .expect(201);
+  });
 });
