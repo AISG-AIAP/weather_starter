@@ -1,30 +1,10 @@
 import { CloudIcon, DropletIcon, SunIcon, ThermometerIcon, TrendIcon, WindIcon } from './icons';
-import type { ReactNode } from 'react';
+import { TileShell } from './TileShell';
+import { MapCard } from './map/MapCard';
 import type { WeatherSnapshot } from '../types';
 
 interface WeatherProps {
   weather: WeatherSnapshot;
-}
-
-interface TileShellProps {
-  icon: ReactNode;
-  title: string;
-  className?: string;
-  children: ReactNode;
-}
-
-function TileShell({ icon, title, className = '', children }: TileShellProps) {
-  return (
-    <section
-      className={`flex flex-col gap-3 rounded-2xl border border-white/15 bg-white/[0.08] p-4 backdrop-blur-xl ${className}`}
-    >
-      <header className="flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
-        {icon}
-        <span>{title}</span>
-      </header>
-      <div className="flex-1">{children}</div>
-    </section>
-  );
 }
 
 function formatNumber(value: number | null | undefined, digits = 0): string {
@@ -94,8 +74,7 @@ export function AirQualityTile({ weather }: WeatherProps) {
         gradientClass="bg-gradient-to-r from-emerald-400 via-yellow-300 via-orange-400 to-red-500"
       />
       <p className="mt-3 text-xs leading-snug text-white/70">
-        24-hr PSI · PM2.5 {pm25} µg/m³ (1-hr) · {weather?.air_quality_region ?? 'nearest'}{' '}
-        region
+        24-hr PSI · PM2.5 {pm25} µg/m³ (1-hr) · {weather?.air_quality_region ?? 'nearest'} region
       </p>
     </TileShell>
   );
@@ -255,6 +234,7 @@ export function TileGrid({ weather }: WeatherProps) {
       <PrecipitationTile weather={weather} />
       <HumidityTile weather={weather} />
       <AveragesTile weather={weather} />
+      <MapCard />
     </div>
   );
 }
