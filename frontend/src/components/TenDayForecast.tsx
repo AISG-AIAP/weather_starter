@@ -11,7 +11,9 @@ interface WeekRange {
 }
 
 function labelForDate(date: string, index: number): string {
-  const parsed = new Date(date);
+  // A bare YYYY-MM-DD parses as UTC midnight, which shifts the weekday west of UTC.
+  // Parse date-only strings as local midnight instead.
+  const parsed = new Date(/^\d{4}-\d{2}-\d{2}$/.test(date) ? `${date}T00:00:00` : date);
   if (Number.isNaN(parsed.getTime())) return index === 0 ? 'Today' : date;
   return new Intl.DateTimeFormat([], { weekday: 'short' }).format(parsed);
 }

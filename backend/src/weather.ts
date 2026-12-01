@@ -1,4 +1,8 @@
+import { logger } from './logger.js';
+
 export class WeatherProviderError extends Error {}
+
+class RateLimitError extends WeatherProviderError {}
 
 interface ForecastPayload {
   code?: number;
@@ -177,14 +181,89 @@ export class SingaporeWeatherClient {
       apiKey?: string;
       timeoutMs?: number;
       userAgent?: string;
+      /** How long to reuse an endpoint response, in ms. 0 disables caching. Default 60s. */
+      cacheTtlMs?: number;
+      /** Retries after an HTTP 429. Default 1. */
+      rateLimitRetries?: number;
+      /** Wait before retrying a 429, in ms. Default 10s (the provider's rate-limit window). */
+      rateLimitRetryDelayMs?: number;
     } = {},
   ) {}
 
+  private readonly responseCache = new Map<string, { promise: Promise<unknown>; expiresAt: number }>();
+
   async getCurrentWeather(latitude: number, longitude: number): Promise<WeatherSnapshot> {
-    const forecastPayload = await this.fetchLatestForecastPayload().catch(() => null);
-    return forecastPayload
+    // The 2-hour forecast drives condition/area; station readings fill in current conditions.
+    // Each source fails independently so one bad endpoint never blanks the whole card.
+    const [
+      forecastPayload,
+      temperature,
+      humidity,
+      rainfall,
+      windSpeed,
+      windDirection,
+      uv,
+      airQuality,
+      twentyFourHour,
+      fourDay,
+    ] = await Promise.all([
+      this.fetchLatestForecastPayload().catch((error) => this.logSourceFailure('two-hr-forecast', error)),
+      this.fetchNearestReading('air-temperature', latitude, longitude).catch((error) =>
+        this.logSourceFailure('air-temperature', error),
+      ),
+      this.fetchNearestReading('relative-humidity', latitude, longitude).catch((error) =>
+        this.logSourceFailure('relative-humidity', error),
+      ),
+      this.fetchNearestReading('rainfall', latitude, longitude).catch((error) =>
+        this.logSourceFailure('rainfall', error),
+      ),
+      this.fetchNearestReading('wind-speed', latitude, longitude).catch((error) =>
+        this.logSourceFailure('wind-speed', error),
+      ),
+      this.fetchNearestReading('wind-direction', latitude, longitude).catch((error) =>
+        this.logSourceFailure('wind-direction', error),
+      ),
+      // UV is a single island-wide reading, so it needs no coordinates.
+      this.fetchUvIndex().catch((error) => this.logSourceFailure('uv', error)),
+      // PSI and PM2.5 are reported per region (north/south/east/west/central).
+      this.fetchAirQuality(latitude, longitude).catch((error) =>
+        this.logSourceFailure('air-quality', error),
+      ),
+      // 24-hour: island-wide high/low plus period forecasts for the nearest region.
+      this.fetchTwentyFourHourForecast(latitude, longitude).catch((error) =>
+        this.logSourceFailure('twenty-four-hr-forecast', error),
+      ),
+      // 4-day outlook (v1 API on api.data.gov.sg): island-wide, one entry per day.
+      this.fetchFourDayForecast().catch((error) =>
+        this.logSourceFailure('4-day-weather-forecast', error),
+      ),
+    ]);
+
+    const snapshot = forecastPayload
       ? this.snapshotFromPayload(forecastPayload, latitude, longitude)
       : this.emptyForecastSnapshot();
+
+    return {
+      ...snapshot,
+      temperature_c: temperature?.value ?? null,
+      humidity_percent: humidity?.value ?? null,
+      rainfall_mm: rainfall?.value ?? null,
+      wind_speed_knots: windSpeed?.value ?? null,
+      wind_direction_degrees: windDirection?.value ?? null,
+      uv_index: uv?.value ?? null,
+      psi_twenty_four_hourly: airQuality?.psi ?? null,
+      pm25_one_hourly: airQuality?.pm25 ?? null,
+      air_quality_region: airQuality?.region ?? null,
+      forecast_low_c: twentyFourHour?.low ?? null,
+      forecast_high_c: twentyFourHour?.high ?? null,
+      forecast_periods: twentyFourHour?.periods ?? [],
+      daily_forecast: fourDay?.days ?? [],
+    };
+  }
+
+  private logSourceFailure(source: string, error: unknown): null {
+    logger.warn({ err: error, source }, 'weather source unavailable');
+    return null;
   }
 
   async fetchLatestForecastPayload(): Promise<ForecastPayload> {
@@ -247,6 +326,18 @@ export class SingaporeWeatherClient {
     };
   }
 
+  private async fetchAirQualityPayload(endpoint: 'psi' | 'pm25'): Promise<PsiPayload> {
+    const payload = await this.fetchJson<PsiPayload>(
+      `${this.apiBaseUrl()}/v2/real-time/api/${endpoint}`,
+    );
+    if (payload.code !== undefined && payload.code !== 0) {
+      throw new WeatherProviderError(
+        payload.errorMsg ?? `Weather provider returned an error for ${endpoint}`,
+      );
+    }
+    return payload;
+  }
+
   async fetchAirQuality(
     latitude: number,
     longitude: number,
@@ -256,21 +347,22 @@ export class SingaporeWeatherClient {
     region: string | null;
     timestamp: string | null;
   }> {
+    // PSI and PM2.5 are separate datasets; fetch them independently so one failing
+    // still leaves the other on the card. Only throw when both are unavailable.
     const [psiPayload, pm25Payload] = await Promise.all([
-      this.fetchJson<PsiPayload>(`${this.apiBaseUrl()}/v2/real-time/api/psi`),
-      this.fetchJson<PsiPayload>(`${this.apiBaseUrl()}/v2/real-time/api/pm25`),
+      this.fetchAirQualityPayload('psi').catch((error) => this.logSourceFailure('psi', error)),
+      this.fetchAirQualityPayload('pm25').catch((error) => this.logSourceFailure('pm25', error)),
     ]);
-    for (const payload of [psiPayload, pm25Payload]) {
-      if (payload.code !== undefined && payload.code !== 0) {
-        throw new WeatherProviderError(
-          payload.errorMsg ?? 'Weather provider returned an air quality error',
-        );
-      }
+    if (!psiPayload && !pm25Payload) {
+      throw new WeatherProviderError('Air quality data unavailable');
     }
 
-    const region = nearestRegionName(psiPayload.data?.regionMetadata ?? [], latitude, longitude);
-    const psiItem = psiPayload.data?.items?.[0];
-    const pm25Item = pm25Payload.data?.items?.[0];
+    // Both datasets use the same five regions; fall back to known centroids if metadata is absent.
+    const regionMetadata =
+      psiPayload?.data?.regionMetadata ?? pm25Payload?.data?.regionMetadata ?? defaultRegions();
+    const region = nearestRegionName(regionMetadata, latitude, longitude);
+    const psiItem = psiPayload?.data?.items?.[0];
+    const pm25Item = pm25Payload?.data?.items?.[0];
     return {
       psi: valueForRegion(psiItem?.readings?.psi_twenty_four_hourly, region),
       pm25: valueForRegion(pm25Item?.readings?.pm25_one_hourly, region),
@@ -341,7 +433,45 @@ export class SingaporeWeatherClient {
     return 'https://api.data.gov.sg';
   }
 
-  private async fetchJson<T>(url: string): Promise<T> {
+  /**
+   * data.gov.sg datasets are island-wide and update at most once a minute, but the free tier
+   * rate-limits quickly. Cache each URL briefly and share in-flight requests so refreshing
+   * several locations reuses one response per endpoint. Failures are never cached.
+   */
+  private fetchJson<T>(url: string): Promise<T> {
+    const ttlMs = this.options.cacheTtlMs ?? 60_000;
+    if (ttlMs <= 0) return this.requestJson<T>(url);
+
+    const cached = this.responseCache.get(url);
+    if (cached && cached.expiresAt > Date.now()) return cached.promise as Promise<T>;
+
+    const promise = this.requestJson<T>(url);
+    this.responseCache.set(url, { promise, expiresAt: Date.now() + ttlMs });
+    promise.catch(() => {
+      if (this.responseCache.get(url)?.promise === promise) this.responseCache.delete(url);
+    });
+    return promise;
+  }
+
+  /**
+   * Without an API key data.gov.sg allows only ~6 requests per 10s and sends no Retry-After
+   * header, so a single refresh (7 endpoints) can trip it. Wait out the window and retry.
+   */
+  private async requestJson<T>(url: string): Promise<T> {
+    const retries = this.options.rateLimitRetries ?? 1;
+    for (let attempt = 0; ; attempt += 1) {
+      try {
+        return await this.requestJsonOnce<T>(url);
+      } catch (error) {
+        if (!(error instanceof RateLimitError) || attempt >= retries) throw error;
+        await new Promise((resolve) =>
+          setTimeout(resolve, this.options.rateLimitRetryDelayMs ?? 10_000),
+        );
+      }
+    }
+  }
+
+  private async requestJsonOnce<T>(url: string): Promise<T> {
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), this.options.timeoutMs ?? 8000);
 
@@ -357,7 +487,7 @@ export class SingaporeWeatherClient {
 
       if (!response.ok) {
         if (response.status === 429) {
-          throw new WeatherProviderError('Weather provider rate limit reached (HTTP 429)');
+          throw new RateLimitError('Weather provider rate limit reached (HTTP 429)');
         }
         if (response.status === 401 || response.status === 403) {
           throw new WeatherProviderError('Weather provider rejected request (check API key)');

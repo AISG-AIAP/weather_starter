@@ -1,6 +1,6 @@
 import { useStore } from '../state/store';
-import { CloseIcon, CloudIcon, HomeIcon } from './icons';
-import { formatTemperature, formatTime } from './format';
+import { CloseIcon, CloudIcon, DropletIcon, HomeIcon } from './icons';
+import { formatPercent, formatRainfall, formatTemperature, formatTime } from './format';
 import type { KeyboardEvent, MouseEvent } from 'react';
 import type { Location } from '../types';
 
@@ -18,6 +18,8 @@ export function SidebarCard({ location, isHome }: SidebarCardProps) {
     location.weather.area || `${location.latitude.toFixed(3)}, ${location.longitude.toFixed(3)}`;
   const condition = location.weather.condition || '-';
   const temperature = formatTemperature(location.weather.temperature_c);
+  const humidity = formatPercent(location.weather.humidity_percent);
+  const rainfall = formatRainfall(location.weather.rainfall_mm);
   const high = formatTemperature(location.weather.forecast_high_c);
   const low = formatTemperature(location.weather.forecast_low_c);
 
@@ -78,7 +80,20 @@ export function SidebarCard({ location, isHome }: SidebarCardProps) {
             )}
           </div>
         </div>
-        <div className="text-3xl font-light tabular-nums text-white/90">{temperature}</div>
+        <div className="flex shrink-0 flex-col items-end">
+          <div className="text-3xl font-light leading-none tabular-nums text-white/90">
+            {temperature}
+          </div>
+          <div
+            className="mt-1 flex items-center gap-1 text-[11px] tabular-nums text-white/65"
+            title="Humidity · rainfall in the last 5 minutes"
+          >
+            <DropletIcon className="h-3 w-3" />
+            <span>{humidity}</span>
+            <span className="text-white/35">·</span>
+            <span>{rainfall}</span>
+          </div>
+        </div>
       </div>
       <div className="mt-3 flex items-center justify-between border-t border-white/10 px-4 py-2 text-xs">
         <div className="flex items-center gap-2 text-white/80">
