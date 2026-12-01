@@ -48,7 +48,7 @@ export function AddLocationForm() {
   return (
     <form
       onSubmit={onSubmit}
-      className="grid gap-2.5 rounded-2xl border border-white/15 bg-white/[0.1] p-3 backdrop-blur-xl"
+      className="theme-card grid gap-2.5 rounded-2xl border border-white/15 bg-white/[0.1] p-3 backdrop-blur-xl"
     >
       <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-white/60">
         New coordinate
@@ -96,7 +96,7 @@ export function AddLocationForm() {
         </button>
       </div>
       {submitError && (
-        <p className="rounded-md border border-red-300/30 bg-red-500/15 px-2.5 py-1.5 text-xs text-red-100">
+        <p className="theme-alert rounded-md border border-red-300/30 bg-red-500/15 px-2.5 py-1.5 text-xs text-red-100">
           {submitError}
         </p>
       )}
