@@ -2,6 +2,7 @@ import { useEffect, useMemo } from 'react';
 import { AttributionControl, MapContainer, Marker, TileLayer, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import { useTheme } from '../../theme/ThemeProvider';
+import { useSky } from '../../theme/SkyProvider';
 import { createPinIcon, locationName, type MapVariant } from './pinIcon';
 import type { Location } from '../../types';
 
@@ -27,7 +28,9 @@ export function WeatherMap({
   variant,
   onSelectLocation,
 }: WeatherMapProps) {
-  const mapStyle = useTheme().theme.map;
+  const { theme } = useTheme();
+  const { isNight } = useSky();
+  const mapStyle = !isNight && theme.daytimeMap ? theme.daytimeMap : theme.map;
   return (
     <div className="relative h-full w-full">
       <MapContainer

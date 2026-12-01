@@ -20,6 +20,7 @@ There is no `lint` script.
 - [Database & migrations](docs/database.md): `node:sqlite` + Drizzle proxy, schema changes
 - [Weather data & adding fields](docs/weather-data.md): the data.gov.sg client, and the checklist for adding a weather field
 - [Frontend conventions](docs/frontend.md): store, API calls, interaction logging, themes, map
+- [Theme catalogue & design decisions](THEMES.md): the proposed themes, which are built, and the rules every theme follows
 - [Testing patterns](docs/testing.md): how API and weather-client tests are set up
 
 Product requirements for each exercise are in the README's "Feature Tasks" section.

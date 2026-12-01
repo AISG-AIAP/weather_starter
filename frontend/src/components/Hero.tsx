@@ -46,8 +46,8 @@ export function Hero() {
               <span>Home</span>
             </div>
           )}
-          <h1 className="text-4xl font-light leading-tight text-white">{area}</h1>
-          <div className="mt-2 text-[6.5rem] font-extralight leading-none tracking-tight text-white">
+          <h1 className="theme-hero-title text-4xl font-light leading-tight text-white">{area}</h1>
+          <div className="theme-hero-temp mt-2 text-[6.5rem] font-extralight leading-none tracking-tight text-white">
             {temperature}
           </div>
           <div className="mt-1 text-lg text-white/90">{condition}</div>

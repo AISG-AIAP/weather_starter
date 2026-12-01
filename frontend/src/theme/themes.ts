@@ -15,7 +15,12 @@ export interface Theme {
   description: string;
   /** Colours for the swatch shown in the theme selector. */
   swatch: [string, string, string];
+  /** Basemap used at night, or all the time when `daytimeMap` is unset. */
   map: MapStyle;
+  /** Optional basemap for Singapore daytime (07:00–19:00). */
+  daytimeMap?: MapStyle;
+  /** Background, accents and card tint follow the selected location's weather (see SkyProvider). */
+  reactiveSky?: boolean;
 }
 
 const ONEMAP_ATTRIBUTION =
@@ -45,6 +50,22 @@ export const THEMES: Theme[] = [
     label: 'Monsoon Night',
     description: 'Ink navy to teal, cyan accents, near-opaque panels.',
     swatch: ['#0b1622', '#0f3a46', '#5ee1f0'],
+    map: oneMapStyle('Night'),
+  },
+  {
+    id: 'sky',
+    label: 'Reactive Sky',
+    description: 'Sky changes with the weather and time of day.',
+    swatch: ['#4a90d9', '#2b2f78', '#ffd36b'],
+    map: oneMapStyle('Night'),
+    daytimeMap: oneMapStyle('Default'),
+    reactiveSky: true,
+  },
+  {
+    id: 'mission',
+    label: 'Mission Control',
+    description: 'Monospaced ops console: hairlines, live values in green.',
+    swatch: ['#07090b', '#141a1f', '#39ff88'],
     map: oneMapStyle('Night'),
   },
 ];

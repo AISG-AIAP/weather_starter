@@ -17,6 +17,8 @@ Adding a theme takes two steps:
 1. Add an entry to `THEMES` in `themes.ts`, including its swatch and OneMap basemap style.
 2. Add a matching `[data-theme='<id>'] { … }` CSS-variable block in `src/index.css`.
 
+Optional fields: `daytimeMap` (a different basemap from 07:00 to 19:00 Singapore time) and `reactiveSky`. With `reactiveSky`, `SkyProvider` sets `<html data-sky>` to the selected location's mood, and `SkyBackdrop` cross-fades the `--sky-<mood>` gradients.
+
 `ThemeProvider` sets `<html data-theme>` and saves the choice to localStorage. Style with the theme's CSS variables, not hard-coded colours.
 
 ## Map (`frontend/src/components/map/`)
